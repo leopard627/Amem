@@ -50,6 +50,20 @@ On LongMemEval-S the three systems answered **477, 474 and 473** of 500 question
 
 We used the higher of the two [Mem0 Platform v3 results](https://github.com/mem0ai/memory-benchmarks/blob/4b61c5d31b9c668a12b4f5e78064248a02c82d2b/README.md#results) for each row. Top 50 scored 94.8% on LongMemEval-S (Top 200 scored 94.4%). The other three rows use Top 200. [Hindsight’s benchmark page](https://benchmarks.hindsight.ai/benchmarks) and the [run manifest](https://github.com/hindsightai/agent-memory-benchmark/blob/d0c47a0b5d84e06ffe4df0ebba1bee13d04c04b1/results-manifest.json) agree. Our evaluation included development changes described above. A cost or latency comparison would require a shared workload and quality target.
 
+<details>
+<summary>How much time and input did Amem use in two separate development tests?</summary>
+
+On December 13, 2026, we replayed 900 BEAM questions with candidate order fixed. We ran each version twice, reversing the order on the second pair. The serialized context and quotations matched for every question. These timings cover only the first context assembly step.
+
+| Dataset | Questions | Previous mean | New mean |
+| --- | ---: | ---: | ---: |
+| BEAM 1M | 700 | 33.66 ms | 28.95 ms |
+| BEAM 10M | 200 | 36.71 ms | 32.01 ms |
+
+In a separate test, the optional reranker’s input for 32 synthetic Korean booking records fell from 2,414 to 1,103 tokens when we omitted generated IDs. User-named records stayed at 1,295 tokens. We counted the question and candidate JSON with o200k_base, excluding instructions and output. These tests did not measure reranking quality, final answers, total response time or user charges.
+
+</details>
+
 ## Try the activity display offline
 
 The preview adds optional feedback for Codex and Claude Code. This demo uses sample events, needs no key and sends no data.
