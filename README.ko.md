@@ -35,6 +35,21 @@
 
 [전체 평가 보고서](https://alprouter.com/blog/amem-ai-memory-benchmarks#results) · [LongMemEval-S 유형별 결과](https://alprouter.com/blog/amem-longmemeval-s-95-4#results)
 
+### Amem·Mem0·Hindsight의 공개 벤치마크 4종 비교
+
+2026년 12월 13일 기준 각 팀이 영어로 따로 평가한 결과입니다. 답변 모델과 문맥 길이, 채점 조건에 차이가 있습니다. 첫 두 행은 최종 답변 정답률이고, BEAM 두 행은 부분점수를 포함한 100점 만점 평균입니다.
+
+| 벤치마크 | Amem | Mem0 | Hindsight |
+| --- | ---: | ---: | ---: |
+| LoCoMo (1–4) | 96.88% | 92.5% | 92.0% |
+| LongMemEval-S | 95.4% | 94.8% | 94.6% |
+| BEAM 1M | 76.96 | 64.1 | 73.9 |
+| BEAM 10M | 67.42 | 48.6 | 64.1 |
+
+LongMemEval-S 500문항에서 정답 수는 차례로 **477개, 474개, 473개**였습니다. 여러 대화의 정보를 합치는 유형에서는 Amem과 Mem0가 각각 133문항 중 124개를 맞혔습니다. BEAM 10M의 선호 반영 20문항에서는 Mem0가 90.4점, Amem이 72.50점을 받았습니다.
+
+[Mem0 Platform v3의 두 설정](https://github.com/mem0ai/memory-benchmarks/blob/4b61c5d31b9c668a12b4f5e78064248a02c82d2b/README.md#results) 중 각 행에서 더 높은 값을 썼습니다. LongMemEval-S는 Top 50에서 94.8%, Top 200에서 94.4%였습니다. 나머지 세 행은 Top 200입니다. Hindsight는 [공식 평가표](https://benchmarks.hindsight.ai/benchmarks)와 [실행별 기록](https://github.com/hindsightai/agent-memory-benchmark/blob/d0c47a0b5d84e06ffe4df0ebba1bee13d04c04b1/results-manifest.json)을 대조했습니다. Amem의 일부 평가는 개발 중인 기능을 포함합니다. 비용과 속도를 비교하려면 같은 업무에서 목표 정확도를 맞춰 측정해야 합니다.
+
 ## 키 없이 먼저 체험하기
 
 아래 예제는 가상 이벤트로 두 플러그인의 표시 문구를 확인합니다. 대화를 저장하거나 API를 호출하지 않습니다.
