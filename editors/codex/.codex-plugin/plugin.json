@@ -1,0 +1,9 @@
+{
+  "name": "amem",
+  "version": "0.3.0-preview.1",
+  "description": "Capture messages in opted-in workspaces and show Amem activity for this session.",
+  "author": {
+    "name": "AlpRouter"
+  },
+  "hooks": "./hooks/hooks.json"
+}

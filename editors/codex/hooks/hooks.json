@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "amem-capture codex user",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "amem-capture codex assistant",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__(amem|plugin_amem_amem)__(search_memory|read_memory|remember_fact)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "amem-activity observe codex",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}

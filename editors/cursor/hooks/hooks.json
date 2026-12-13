@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "amem-capture cursor user",
+        "timeout": 5
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "command": "amem-capture cursor assistant",
+        "timeout": 5
+      }
+    ]
+  }
+}

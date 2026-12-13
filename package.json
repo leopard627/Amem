@@ -1,0 +1,52 @@
+{
+  "name": "@alprouter/amem",
+  "version": "0.4.5-preview.1",
+  "type": "module",
+  "description": "Server-side client and AI SDK tools for AlpRouter Amem",
+  "exports": {
+    ".": {
+      "types": "./client.d.mts",
+      "import": "./client.mjs"
+    },
+    "./vercel": {
+      "types": "./vercel-tools.d.mts",
+      "import": "./vercel-tools.mjs"
+    }
+  },
+  "files": [
+    "client.mjs",
+    "client.d.mts",
+    "vercel-tools.mjs",
+    "vercel-tools.d.mts",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "ai": ">=5",
+    "zod": "^4"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://alprouter.com/docs/amem",
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leopard627/Amem.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leopard627/Amem/issues"
+  },
+  "scripts": {
+    "test": "node --test tests/client.test.mjs"
+  }
+}

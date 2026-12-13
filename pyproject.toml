@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alprouter-amem"
+version = "0.4.5.dev1"
+description = "Server-side Python client and CLI for AlpRouter Amem"
+requires-python = ">=3.10"
+
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Typing :: Typed",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://alprouter.com/addons/amem"
+Repository = "https://github.com/leopard627/Amem"
+Documentation = "https://alprouter.com/docs/amem"
+
+[project.optional-dependencies]
+livekit = ["livekit-agents>=1.9,<2"]
+pipecat = ["pipecat-ai>=1.18,<2"]
+elevenlabs = ["elevenlabs>=2.81,<3"]
+
+[project.scripts]
+amem = "amem_cli:main"
+amem-output = "amem_output:main"
+amem-capture = "amem_capture:main"
+amem-activity = "amem_activity:main"
+
+[tool.setuptools]
+packages = ["amem_client"]
+py-modules = ["amem_cli", "amem_output", "amem_capture", "amem_activity", "amem_voice", "amem_frameworks"]
+
+[tool.setuptools.package-data]
+amem_client = ["py.typed", "__init__.pyi"]

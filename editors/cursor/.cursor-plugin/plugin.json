@@ -1,0 +1,9 @@
+{
+  "name": "amem",
+  "version": "0.2.0",
+  "description": "Capture opted-in workspace messages in AlpRouter Amem.",
+  "author": {
+    "name": "AlpRouter"
+  },
+  "hooks": "./hooks/hooks.json"
+}

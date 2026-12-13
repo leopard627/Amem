@@ -1,0 +1,10 @@
+{
+  "name": "alprouter",
+  "interface": {"displayName": "AlpRouter"},
+  "plugins": [{
+    "name": "amem",
+    "source": {"source": "local", "path": "./editors/codex"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_USE"},
+    "category": "Developer Tools"
+  }]
+}

@@ -1,0 +1,86 @@
+<p align="center"><a href="https://alprouter.com/addons/amem"><img src="docs/amem.webp" width="226" alt="Amem"></a></p>
+
+<h1 align="center">Amem 에이멤</h1>
+<p align="center">AI 서비스와 코딩 에이전트를 위한 장기 기억</p>
+<p align="center"><a href="README.md">English</a> · <a href="https://alprouter.com/addons/amem">제품 소개</a> · <a href="https://alprouter.com/docs/amem">개발자 문서</a> · <a href="docs/ACTIVITY.ko.md">Codex와 Claude Code 설정</a></p>
+
+지난주에 팀이 패키지 관리자를 pnpm으로 정했습니다. 오늘은 다른 코딩 도구에서 새 세션을 열었습니다. Amem에 결정을 저장해 두면 에이전트가 이전 대화 전체를 읽지 않고도 결정과 출처를 찾을 수 있습니다.
+
+여기는 [AlpRouter의 Amem](https://alprouter.com/addons/amem) 공식 클라이언트 저장소입니다. Python·JavaScript SDK, Amem API에 연결하는 MCP 서버, 편집기 플러그인을 제공합니다. 기억을 저장하고 검색하는 서비스는 별도로 운영하며, 기존에 쓰던 모델과 함께 사용할 수 있습니다.
+
+## 키 없이 먼저 체험하기
+
+아래 예제는 가상 이벤트로 두 플러그인의 표시 문구를 확인합니다. 대화를 저장하거나 API를 호출하지 않습니다.
+
+~~~sh
+git clone https://github.com/leopard627/Amem.git
+cd Amem
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+AMEM_ACTIVITY_LANG=ko python examples/activity.py
+~~~
+
+~~~text
+Amem · 로컬 · 질문 저장됨
+Amem · MCP · 검색 3건
+Amem · AlpRouter · 답변 기존 기록 유지
+Amem · AlpRouter · 답변 저장 미확인
+~~~
+
+서버가 새 기록을 확인했을 때만 저장됐다고 표시합니다. 응답이 늦거나 끊어지면 미확인으로 남습니다. 검색 건수는 서버가 반환한 기록 수입니다. 모델이 최종 답변에 몇 건을 반영했는지는 이 숫자로 알 수 없습니다.
+
+[Codex와 Claude Code에서 표시 켜기](docs/ACTIVITY.ko.md)
+
+## 내 서비스에 연결하기
+
+조직에서 Amem을 활성화하고 [프로젝트 키](https://alprouter.com/keys/new?purpose=amem)를 만드세요. `ALPROUTER_API_KEY`는 서버 환경에 두고 `AMEM_SUBJECT_ID`에는 인증한 사용자에게 발급한 고정 식별자를 사용하세요. 앱은 요청마다 해당 사용자의 프로젝트와 기억 접근 권한을 확인해야 합니다. 아래 예제는 실제 서비스에 요청을 보내며 사용량에 반영됩니다.
+
+### Python으로 결정 저장과 검색
+
+사용자가 저장에 동의한 뒤에만 실행하세요.
+
+~~~python
+import os
+from datetime import datetime, timezone
+from amem_client import AmemClient
+
+memory = AmemClient(os.environ["ALPROUTER_API_KEY"], os.environ["AMEM_SUBJECT_ID"])
+memory.add({
+    "consent": True,
+    "effectiveAt": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+    "facts": [{
+        "topic": "build.package-manager",
+        "content": "웹 앱의 패키지 관리자는 pnpm으로 정했습니다.",
+        "source": "docs/build.md",
+    }],
+})
+matches = memory.search({"query": "웹 앱 패키지 설치할 때 뭘 쓰면 돼?", "limit": 3})
+print(len(matches["results"]))
+~~~
+
+### JavaScript와 TypeScript에서 조회
+
+Node.js 프로젝트에서 `npm install /absolute/path/to/Amem`을 실행하세요. 앞에서 저장한 기록을 찾으려면 같은 프로젝트와 사용자 식별자를 사용합니다.
+
+~~~js
+import { AmemClient } from "@alprouter/amem";
+
+const memory = new AmemClient({
+  apiKey: process.env.ALPROUTER_API_KEY,
+  subject: process.env.AMEM_SUBJECT_ID,
+});
+const { fact } = await memory.get({ topic: "build.package-manager" });
+console.log(fact?.source);
+~~~
+
+## 더 알아보기
+
+- [에이전트 플러그인과 MCP 설정](https://alprouter.com/docs/amem-agent-plugins)
+- [검색·이력·출처·삭제](docs/INTEGRATIONS.md#operations)
+- [빌드와 테스트 로그 줄이기](docs/INTEGRATIONS.md#reduce-tool-output-before-it-reaches-the-model)
+- [편집기 및 음성 서비스 연동](docs/INTEGRATIONS.md)
+
+자동 저장의 기본값은 꺼짐입니다. 기존 ZIP 사용자라면 [전송 범위와 권한 변경](docs/ACTIVITY.ko.md#데이터와-권한)을 먼저 확인하세요. 이 코드는 0.4.4 연동 파일을 바탕으로 만든 개발 버전이며 활동 표시 기능은 미리보기입니다. 기존 패키지에는 자동으로 추가되지 않습니다.
+
+클라이언트는 Python 3.10 이상 또는 Node.js 18 이상을 지원합니다. 개발에는 최신 버전을 권장합니다. [기여 안내](CONTRIBUTING.md)와 [Apache 2.0 라이선스](LICENSE)를 확인하세요.

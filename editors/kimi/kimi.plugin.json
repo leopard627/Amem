@@ -1,0 +1,20 @@
+{
+  "name": "amem",
+  "version": "0.2.0",
+  "description": "Capture opted-in workspace messages in AlpRouter Amem.",
+  "author": {
+    "name": "AlpRouter"
+  },
+  "hooks": [
+    {
+      "event": "UserPromptSubmit",
+      "command": "amem-capture kimi user",
+      "timeout": 5
+    },
+    {
+      "event": "Stop",
+      "command": "amem-capture kimi assistant",
+      "timeout": 5
+    }
+  ]
+}

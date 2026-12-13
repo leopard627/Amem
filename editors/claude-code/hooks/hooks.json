@@ -1,0 +1,50 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "amem-capture claude-code user",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "amem-capture claude-code assistant",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__(amem|plugin_amem_amem)__(search_memory|read_memory|remember_fact)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "amem-activity observe claude-code",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^mcp__(amem|plugin_amem_amem)__(search_memory|read_memory|remember_fact)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "amem-activity observe claude-code",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}

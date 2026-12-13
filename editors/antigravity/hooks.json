@@ -1,0 +1,18 @@
+{
+  "amem": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "amem-capture antigravity user",
+        "timeout": 5
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "amem-capture antigravity assistant",
+        "timeout": 5
+      }
+    ]
+  }
+}

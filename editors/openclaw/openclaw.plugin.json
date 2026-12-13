@@ -1,0 +1,9 @@
+{
+  "id": "alprouter-amem-openclaw",
+  "name": "Amem",
+  "configSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  }
+}
