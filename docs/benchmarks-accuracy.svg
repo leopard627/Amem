@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 206" width="368" height="206" role="img" aria-labelledby="title desc" xml:lang="en" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+  <title id="title">Amem English memory benchmarks · ANSWER ACCURACY</title>
+  <desc id="desc">LoCoMo 96.88% (Categories 1–4 · 1,492 of 1,540 correct) · LongMemEval-S 95.4% (477 of 500 correct)</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#0a1525"/>
+      <stop offset="1" stop-color="#12345b"/>
+    </linearGradient>
+    <linearGradient id="fill">
+      <stop stop-color="#398ef7"/>
+      <stop offset="1" stop-color="#7ac9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="368" height="206" rx="13" fill="url(#panel)"/>
+  <text x="20" y="28" fill="#7ac9ff" font-size="12" font-weight="700" letter-spacing="1.25">ANSWER ACCURACY</text>
+  <path d="M20 42H348" stroke="#fff" stroke-opacity=".16"/>
+  <g transform="translate(20 68)">
+    <text fill="#f5faff" font-size="18" font-weight="600">LoCoMo</text>
+    <text y="19" fill="#c2d1e1" font-size="12">Categories 1–4 · 1,492 of 1,540 correct</text>
+    <text x="328" y="10" text-anchor="end" font-size="27" font-weight="700" fill="#7ac9ff">96.88<tspan font-size="20">%</tspan></text>
+    <rect y="31" width="328" height="7" rx="3.5" fill="#ffffff" fill-opacity=".15"/>
+    <rect y="31" width="317.77" height="7" rx="3.5" fill="url(#fill)"/>
+  </g>
+  <g transform="translate(20 144)">
+    <text fill="#f5faff" font-size="18" font-weight="600">LongMemEval-S</text>
+    <text y="19" fill="#c2d1e1" font-size="12">477 of 500 correct</text>
+    <text x="328" y="10" text-anchor="end" font-size="27" font-weight="700" fill="#7ac9ff">95.4<tspan font-size="20">%</tspan></text>
+    <rect y="31" width="328" height="7" rx="3.5" fill="#ffffff" fill-opacity=".15"/>
+    <rect y="31" width="312.91" height="7" rx="3.5" fill="url(#fill)"/>
+  </g>
+</svg>

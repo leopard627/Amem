@@ -2,11 +2,38 @@
 
 <h1 align="center">Amem 에이멤</h1>
 <p align="center">AI 서비스와 코딩 에이전트를 위한 장기 기억</p>
-<p align="center"><a href="README.md">English</a> · <a href="https://alprouter.com/addons/amem">제품 소개</a> · <a href="https://alprouter.com/docs/amem">개발자 문서</a> · <a href="docs/ACTIVITY.ko.md">Codex와 Claude Code 설정</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="#벤치마크">벤치마크</a> · <a href="https://alprouter.com/addons/amem">제품 소개</a> · <a href="https://alprouter.com/docs/amem">개발자 문서</a> · <a href="docs/ACTIVITY.ko.md">Codex와 Claude Code 설정</a></p>
 
 지난주에 팀이 패키지 관리자를 pnpm으로 정했습니다. 오늘은 다른 코딩 도구에서 새 세션을 열었습니다. Amem에 결정을 저장해 두면 에이전트가 이전 대화 전체를 읽지 않고도 결정과 출처를 찾을 수 있습니다.
 
 여기는 [AlpRouter의 Amem](https://alprouter.com/addons/amem) 공식 클라이언트 저장소입니다. Python·JavaScript SDK, Amem API에 연결하는 MCP 서버, 편집기 플러그인을 제공합니다. 기억을 저장하고 검색하는 서비스는 별도로 운영하며, 기존에 쓰던 모델과 함께 사용할 수 있습니다.
+
+## 벤치마크
+
+2026년 12월 12~13일, AlpRouter가 공개 영어 대화로 Amem을 연동한 AI 비서를 평가했습니다. 최종 답변은 LLM이 채점했습니다.
+
+<p align="center">
+  <a href="https://alprouter.com/blog/amem-ai-memory-benchmarks#results"><img src="docs/benchmarks-accuracy.ko.svg" width="368" alt="최종 답변 정답률은 LoCoMo 유형 1~4에서 96.88%, LongMemEval-S에서 95.4%였습니다."></a>
+  <a href="https://alprouter.com/blog/amem-ai-memory-benchmarks#results"><img src="docs/benchmarks-beam.ko.svg" width="368" alt="부분점수를 포함한 평균은 100점 만점에 BEAM 1M 76.96점, BEAM 10M 67.42점이었습니다."></a>
+</p>
+
+<details>
+<summary>문항 수와 채점 방식, 결과 해석 시 유의점</summary>
+
+| 벤치마크 | 결과 | 문항 수 |
+| --- | ---: | --- |
+| LoCoMo 유형 1~4 | **96.88%** | 1,540문항 중 1,492개 정답 |
+| LongMemEval-S | **95.4%** | 500문항 중 477개 정답 |
+| BEAM 1M | **76.96/100** | 700문항 중 365개 만점 |
+| BEAM 10M | **67.42/100** | 200문항 중 92개 만점 |
+
+- 12월 12일에 별도로 평가한 **LongMemEval-S** 500문항에는 근거가 부족한 질문 30개도 포함했습니다. AI 비서는 이 중 28개에서 답변을 올바르게 보류했습니다.
+- 12월 13일에는 위 표의 **LoCoMo와 BEAM** 2,440문항을 모두 채점했습니다. BEAM은 평가 항목마다 0점, 0.5점 또는 1점을 주고 문항별 평균을 구한 뒤 모든 문항에 같은 가중치를 적용했습니다.
+- 이번 공개 데이터는 개발 과정에서도 사용했습니다. LoCoMo와 BEAM은 요약 기능을 개선 중인 개발 버전으로 평가했습니다. 한국어 환경이나 다른 모델, 실제 업무에서는 결과가 달라질 수 있습니다.
+
+</details>
+
+[전체 평가 보고서](https://alprouter.com/blog/amem-ai-memory-benchmarks#results) · [LongMemEval-S 유형별 결과](https://alprouter.com/blog/amem-longmemeval-s-95-4#results)
 
 ## 키 없이 먼저 체험하기
 

@@ -2,11 +2,38 @@
 
 <h1 align="center">Amem</h1>
 <p align="center">Long-term memory for AI applications and coding agents</p>
-<p align="center"><a href="README.ko.md">한국어</a> · <a href="https://alprouter.com/en/addons/amem">Product</a> · <a href="https://alprouter.com/en/docs/amem">API docs</a> · <a href="docs/ACTIVITY.md">Codex &amp; Claude Code</a></p>
+<p align="center"><a href="README.ko.md">한국어</a> · <a href="#benchmarks">Benchmarks</a> · <a href="https://alprouter.com/en/addons/amem">Product</a> · <a href="https://alprouter.com/en/docs/amem">API docs</a> · <a href="docs/ACTIVITY.md">Codex &amp; Claude Code</a></p>
 
 Your team chose pnpm last week. Today you start a new coding session in another editor. With Amem, the agent can retrieve that decision and its source without replaying the entire conversation.
 
 This is the official client repository for [Amem by AlpRouter](https://alprouter.com/en/addons/amem). It contains the Python and JavaScript SDKs, an MCP server that connects to the Amem API, and editor integrations. The hosted memory service runs separately. You can use it with your existing model provider.
+
+## Benchmarks
+
+On December 12–13, 2026, AlpRouter tested an AI assistant using Amem on public English conversation datasets. An LLM judge graded the final answers.
+
+<p align="center">
+  <a href="https://alprouter.com/en/blog/amem-ai-memory-benchmarks#results"><img src="docs/benchmarks-accuracy.svg" width="368" alt="Final answer accuracy on LoCoMo categories 1–4 was 96.88% and on LongMemEval-S was 95.4%"></a>
+  <a href="https://alprouter.com/en/blog/amem-ai-memory-benchmarks#results"><img src="docs/benchmarks-beam.svg" width="368" alt="Mean scores with partial credit were 76.96 out of 100 on BEAM 1M and 67.42 out of 100 on BEAM 10M"></a>
+</p>
+
+<details>
+<summary>Question counts, scoring and limitations</summary>
+
+| Benchmark | Result | Questions |
+| --- | ---: | --- |
+| LoCoMo, categories 1–4 | **96.88%** | 1,492 of 1,540 correct |
+| LongMemEval-S | **95.4%** | 477 of 500 correct |
+| BEAM 1M | **76.96/100** | 365 of 700 earned full credit |
+| BEAM 10M | **67.42/100** | 92 of 200 earned full credit |
+
+- We evaluated **LongMemEval-S** separately on December 12. The assistant correctly declined to answer 28 of the 30 questions with insufficient evidence. All 30 counted toward accuracy.
+- On December 13 we graded all 2,440 answers across the **LoCoMo and BEAM** sets above. For BEAM, we awarded 0, 0.5 or 1 point per criterion, averaged within each question and gave each question equal weight.
+- We used these public datasets during development. The LoCoMo and BEAM run included a summarization change under review. Results can vary with the language, model and workload.
+
+</details>
+
+[Full evaluation report](https://alprouter.com/en/blog/amem-ai-memory-benchmarks#results) · [LongMemEval-S by question type](https://alprouter.com/en/blog/amem-longmemeval-s-95-4#results)
 
 ## Try the activity display offline
 
