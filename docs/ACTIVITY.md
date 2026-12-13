@@ -32,13 +32,13 @@ Load your editor from the same shell. The plugin can display results from an exi
 ## Codex
 
 ~~~sh
-codex plugin marketplace add "$AMEM_KIT"
+codex plugin marketplace add leopard627/Amem
 codex plugin add amem@alprouter
 cd "$AMEM_CAPTURE_ROOT"
 codex
 ~~~
 
-Review the executable paths and approve the intended hooks in `/hooks`. Check the MCP connection in `/mcp`. If a marketplace named `alprouter` is already registered, check its path and version before installing. These hook commands must resolve to the preview environment.
+For a local checkout, use `codex plugin marketplace add "$AMEM_KIT"` in the first step instead. Review the executable paths and approve the intended hooks in `/hooks`. Check the MCP connection in `/mcp`. If a marketplace named `alprouter` is already registered, check its path and version before installing. These hook commands must resolve to the preview environment.
 
 ### Optional Codex CLI footer
 
@@ -54,6 +54,17 @@ env = { AMEM_ACTIVITY = "statusline", AMEM_ACTIVITY_LANG = "en" }
 In supported CLI versions, enable **Custom status line** in `/experimental` and restart the CLI. Choose Amem under `/statusline`. This experimental provider renders the Amem badge and last event, replacing the selected CLI footer. To undo, select the previous provider and remove only the entry above. Desktop clients may only expose hook events.
 
 ## Claude Code
+
+With the Python commands on your PATH, choose one installation method. To install from GitHub, run the following.
+
+~~~sh
+claude plugin marketplace add leopard627/Amem
+claude plugin install amem@alprouter
+cd "$AMEM_CAPTURE_ROOT"
+claude
+~~~
+
+For a single session from your local checkout, skip installation and use this command.
 
 ~~~sh
 cd "$AMEM_CAPTURE_ROOT"

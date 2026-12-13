@@ -1,0 +1,16 @@
+{
+  "name": "alprouter",
+  "owner": {
+    "name": "AlpRouter"
+  },
+  "plugins": [
+    {
+      "name": "amem",
+      "source": "./editors/claude-code",
+      "description": "Opt in to automatic capture and see Amem save and search results in Claude Code."
+    }
+  ],
+  "metadata": {
+    "description": "Official AlpRouter integrations for long-term memory in Claude Code."
+  }
+}

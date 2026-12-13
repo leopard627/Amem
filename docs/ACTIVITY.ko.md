@@ -32,13 +32,13 @@ export AMEM_CAPTURE_ROOT=/absolute/path/to/approved-project
 ## Codex
 
 ~~~sh
-codex plugin marketplace add "$AMEM_KIT"
+codex plugin marketplace add leopard627/Amem
 codex plugin add amem@alprouter
 cd "$AMEM_CAPTURE_ROOT"
 codex
 ~~~
 
-`/hooks`에서 실행 경로를 검토하고 사용할 훅을 승인하세요. `/mcp`에서 조회 도구가 연결됐는지 확인합니다. 이미 `alprouter` 마켓플레이스가 있다면 경로와 플러그인 버전부터 확인하세요. `amem-capture`와 `amem-activity` 모두 이 가상환경의 명령이어야 합니다.
+로컬 복사본에서 시험하려면 첫 명령에 `codex plugin marketplace add "$AMEM_KIT"`을 쓰세요. `/hooks`에서 실행 경로를 검토하고 사용할 훅을 승인하세요. `/mcp`에서 조회 도구가 연결됐는지 확인합니다. 이미 `alprouter` 마켓플레이스가 있다면 경로와 플러그인 버전부터 확인하세요. `amem-capture`와 `amem-activity` 모두 이 가상환경의 명령이어야 합니다.
 
 ### Codex CLI 하단 표시
 
@@ -54,6 +54,17 @@ env = { AMEM_ACTIVITY = "statusline", AMEM_ACTIVITY_LANG = "ko" }
 지원하는 CLI에서 `/experimental`의 Custom status line을 켜고 CLI를 다시 시작하세요. `/statusline`에서 Amem을 선택하면 기존 하단 표시 대신 Amem 배지와 최근 활동이 나옵니다. 원복하려면 이전 상태 표시를 선택하고 위 설정만 삭제하세요. 실험 기능이며 데스크톱 앱에는 훅 알림만 보일 수 있습니다.
 
 ## Claude Code
+
+가상환경을 활성화한 셸에서 한 가지 방식만 선택하세요. GitHub에서 설치할 때는 다음 명령을 사용합니다.
+
+~~~sh
+claude plugin marketplace add leopard627/Amem
+claude plugin install amem@alprouter
+cd "$AMEM_CAPTURE_ROOT"
+claude
+~~~
+
+한 세션에서만 로컬 복사본을 시험할 때는 설치 단계를 생략하고 아래 명령을 쓰세요.
 
 ~~~sh
 cd "$AMEM_CAPTURE_ROOT"
