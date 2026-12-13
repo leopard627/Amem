@@ -35,6 +35,21 @@ On December 12–13, 2026, AlpRouter tested an AI assistant using Amem on public
 
 [Full evaluation report](https://alprouter.com/en/blog/amem-ai-memory-benchmarks#results) · [LongMemEval-S by question type](https://alprouter.com/en/blog/amem-longmemeval-s-95-4#results)
 
+### Amem, Mem0 and Hindsight on four public benchmarks
+
+As of December 13, 2026, these English results come from separate evaluations. Answer models, context budgets and judges vary across runs. The first two rows show final-answer accuracy. BEAM scores are means out of 100 with partial credit.
+
+| Benchmark | Amem | Mem0 | Hindsight |
+| --- | ---: | ---: | ---: |
+| LoCoMo (1–4) | 96.88% | 92.5% | 92.0% |
+| LongMemEval-S | 95.4% | 94.8% | 94.6% |
+| BEAM 1M | 76.96 | 64.1 | 73.9 |
+| BEAM 10M | 67.42 | 48.6 | 64.1 |
+
+On LongMemEval-S the three systems answered **477, 474 and 473** of 500 questions correctly. On multi-session questions, Amem and Mem0 each scored 124/133. On BEAM 10M preference following, Mem0 scored 90.4 and Amem scored 72.50 across 20 questions.
+
+We used the higher of the two [Mem0 Platform v3 results](https://github.com/mem0ai/memory-benchmarks/blob/4b61c5d31b9c668a12b4f5e78064248a02c82d2b/README.md#results) for each row. Top 50 scored 94.8% on LongMemEval-S (Top 200 scored 94.4%). The other three rows use Top 200. [Hindsight’s benchmark page](https://benchmarks.hindsight.ai/benchmarks) and the [run manifest](https://github.com/hindsightai/agent-memory-benchmark/blob/d0c47a0b5d84e06ffe4df0ebba1bee13d04c04b1/results-manifest.json) agree. Our evaluation included development changes described above. A cost or latency comparison would require a shared workload and quality target.
+
 ## Try the activity display offline
 
 The preview adds optional feedback for Codex and Claude Code. This demo uses sample events, needs no key and sends no data.
