@@ -181,6 +181,8 @@ class AnswerInput(_AnswerInput, total=False):
     run: str
     asOf: str
     filters: Filters
+    # Restrict to these topics for one claim. All must be visible, current and agree across at least two recorded origins.
+    evidenceTopics: list[str]
     # When the question was asked; used to resolve relative dates. asOf explicitly sets the lookup cutoff.
     referenceTime: str
     includeEvidence: bool
@@ -214,6 +216,10 @@ class CitedAnswerCalculation1(TypedDict):
     unit: str
     operands: list[CitedAnswerCalculation1OperandsItem]
 
+class CitedAnswerDecision(TypedDict):
+    status: Literal["proposed", "accepted", "revised", "rejected"]
+    history: list[Literal["proposed", "accepted", "revised", "rejected"]]
+
 class CitedAnswerCitationsItem(TypedDict):
     quote: str
     citation: Fact
@@ -233,6 +239,10 @@ class _CitedAnswer(TypedDict):
 
 class CitedAnswer(_CitedAnswer, total=False):
     calculation: CitedAnswerCalculation1 | None
+    # Latest supported state and chronological steps, one per verbatim quote. A proposal alone does not establish user approval.
+    decision: CitedAnswerDecision
+    # Requested fields without unambiguous direct evidence in a partial event answer.
+    unresolvedFields: list[Literal["due", "inspection", "penalty", "amount"]]
     citations: list[CitedAnswerCitationsItem]
     evidence: CitedAnswerEvidence
 
@@ -257,6 +267,8 @@ class SearchInput(_SearchInput, total=False):
     run: str
     asOf: str
     filters: Filters
+    # Restrict to these topics for one claim. All must be visible, current and agree across at least two recorded origins.
+    evidenceTopics: list[str]
     # When the question was asked; used to resolve relative dates. asOf explicitly sets the lookup cutoff.
     referenceTime: str
     # 검색 결과 수는 1~200개이며 기본값은 5개입니다.
@@ -392,6 +404,62 @@ class GetResult(TypedDict):
 class GetOperation(GetInput):
     action: Literal["get"]
 
+class KnowledgeInputMatch1(TypedDict):
+    # One stable topic per observation of the same fact.
+    topics: list[str]
+
+class KnowledgeInputMatch2(TypedDict):
+    # An exact shared label for one claim. Up to 32 active topics.
+    entity: str
+
+class _KnowledgeInput(TypedDict):
+    match: KnowledgeInputMatch1 | KnowledgeInputMatch2
+
+class KnowledgeInput(_KnowledgeInput, total=False):
+    agent: str
+    run: str
+    asOf: str
+    # Maximum earlier versions per topic.
+    historyLimit: int
+
+class KnowledgeResultEvidenceItem(TypedDict):
+    topic: str
+    content: str
+    source: str | None
+    effectiveAt: str
+    validUntil: str | None
+    expiresAt: str
+
+class KnowledgeResult(TypedDict):
+    asOf: str
+    status: Literal["corroborated", "single_source", "conflict", "ambiguous", "incomplete", "unavailable"]
+    value: str | None
+    origins: int
+    evidence: list[KnowledgeResultEvidenceItem]
+    history: list[KnowledgeResultEvidenceItem]
+    truncated: bool
+
+class KnowledgeOperation(KnowledgeInput):
+    action: Literal["knowledge"]
+
+class _RetireInput(TypedDict):
+    consent: Literal[True]
+    topic: str
+    # The exact active version to end at server time. Earlier versions stay in history.
+    effectiveAt: str
+
+class RetireInput(_RetireInput, total=False):
+    agent: str
+    run: str
+
+class RetireResult(TypedDict):
+    topic: str
+    effectiveAt: str
+    validUntil: str
+
+class RetireOperation(RetireInput):
+    action: Literal["retire"]
+
 class _HistoryInput(TypedDict):
     topic: str
 
@@ -432,7 +500,8 @@ class ConfigureInput(_ConfigureInput, total=False):
     instructions: str
     categories: list[str]
     decay: bool
-    dream: bool
+    # Amem Weave. Periodically group related memories.
+    weave: bool
 
 class ConfigureResult(TypedDict):
     configured: Literal[True]
@@ -448,7 +517,7 @@ class NamespaceSettings(TypedDict):
     instructions: str
     categories: list[str]
     decay: bool
-    dream: bool
+    weave: bool
 
 class SettingsResult(TypedDict):
     settings: NamespaceSettings
@@ -752,6 +821,8 @@ MemoryOperation = (
     |     TraverseOperation
     |     ProvenanceOperation
     |     GetOperation
+    |     KnowledgeOperation
+    |     RetireOperation
     |     HistoryOperation
     |     ListOperation
     |     ConfigureOperation

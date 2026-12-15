@@ -8,8 +8,10 @@ export function amemTools(client, { allowWrite = false } = {}) {
   const tools = {
     search_memory: tool({
       description: "Search this subject's memories.",
-      inputSchema: z.object({ query: z.string().min(1).max(2048), asOf, limit: z.int().min(1).max(200).optional() }),
-      execute: async ({ query, asOf, limit }) => client.search({ query, asOf, limit, adaptive: true }, { agentTools: true }),
+      inputSchema: z.object({ query: z.string().min(1).max(2048), asOf, limit: z.int().min(1).max(200).optional(),
+        evidenceTopics: z.array(topic).min(2).max(32).optional() }),
+      execute: async ({ query, asOf, limit, evidenceTopics }) =>
+        client.search({ query, asOf, limit, adaptive: true, ...(evidenceTopics ? { evidenceTopics } : {}) }, { agentTools: true }),
     }),
     read_memory: tool({
       description: "Get a current or past fact.",

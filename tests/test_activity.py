@@ -42,6 +42,13 @@ class ActivityTest(unittest.TestCase):
         self.assertNotIn("synthetic", stdout.getvalue() + stderr.getvalue())
         return json.loads(stdout.getvalue()), mock
 
+    def test_handoff_and_activity_survive_together(self):
+        note = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "Reviewed note"}}
+        with patch("amem_capture.resume_once", return_value=note):
+            result, _ = self.capture({"inserted": 1})
+        self.assertEqual(result["hookSpecificOutput"], note["hookSpecificOutput"])
+        self.assertIn("저장됨", result["systemMessage"])
+
     def test_confirmed_by_server(self):
         for value, label in [(1, "저장됨"), (0, "기존 기록 유지"), (True, "저장 미확인"), (None, "저장 미확인")]:
             result, mock = self.capture({"inserted": value, "topics": ["synthetic"]})

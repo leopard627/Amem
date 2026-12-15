@@ -75,7 +75,7 @@ class AmemClient:
 
     def run(self, operation, *, project_model=False, agent_tools=False):
         action = operation["action"]
-        retry = action in ("get", "history", "provenance", "list", "profile", "settings", "traverse", "job")
+        retry = action in ("get", "knowledge", "history", "provenance", "list", "profile", "settings", "traverse", "job")
         retry = retry or (action == "export" and bool(operation.get("asOf")))
         return self._request("POST", "/facts", operation, project_model=project_model, agent_tools=agent_tools, retry=retry)
 
@@ -128,7 +128,7 @@ def _async_method(method):
 
 
 for _action in ("add", "import", "capture", "extract", "document", "answer", "search", "traverse",
-                "get", "history", "provenance", "list", "configure", "settings", "export", "structured_export", "enqueue",
+                "get", "knowledge", "retire", "history", "provenance", "list", "configure", "settings", "export", "structured_export", "enqueue",
                 "job", "cancel", "summary", "profile", "review", "forget", "feedback", "consolidate"):
     _method = _fact_method(_action, _action in ("list", "settings", "export", "summary", "profile"))
     setattr(AmemClient, _method.__name__, _method)

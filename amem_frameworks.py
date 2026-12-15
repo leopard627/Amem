@@ -1,8 +1,9 @@
 """Adapters for installations using LangChain / LangGraph or LlamaIndex."""
 def _functions(client, allow_write):
-    def search_memory(query: str, as_of: str | None = None, limit: int = 5) -> dict:
-        """Find related turns. Optionally supply an ISO timestamp and return 1 to 200 records."""
+    def search_memory(query: str, as_of: str | None = None, limit: int = 5, evidence_topics: list[str] | None = None) -> dict:
+        """Find related turns. Supply evidence_topics to require agreement for a single fact."""
         return client.run({"action": "search", "query": query, "adaptive": True, "limit": limit,
+                           **({"evidenceTopics": evidence_topics} if evidence_topics is not None else {}),
                            **({"asOf": as_of} if as_of else {})}, agent_tools=True)
 
     def read_memory(topic: str, as_of: str | None = None) -> dict:

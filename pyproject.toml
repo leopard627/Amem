@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "alprouter-amem"
-version = "0.4.5.dev1"
+version = "0.4.7"
 description = "Server-side Python client and CLI for AlpRouter Amem"
 requires-python = ">=3.10"
 

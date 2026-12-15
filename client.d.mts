@@ -158,6 +158,8 @@ export interface AnswerInput {
   run?: string;
   asOf?: string;
   filters?: Filters;
+  /** Restrict to these topics for one claim. All must be visible, current and agree across at least two recorded origins. */
+  evidenceTopics?: Array<string>;
   /** When the question was asked; used to resolve relative dates. asOf explicitly sets the lookup cutoff. */
   referenceTime?: string;
   includeEvidence?: boolean;
@@ -196,6 +198,11 @@ export interface CitedAnswerCalculation1 {
   operands: Array<CitedAnswerCalculation1OperandsItem>;
 }
 
+export interface CitedAnswerDecision {
+  status: "proposed" | "accepted" | "revised" | "rejected";
+  history: Array<"proposed" | "accepted" | "revised" | "rejected">;
+}
+
 export interface CitedAnswerCitationsItem {
   quote: string;
   citation: Fact;
@@ -216,6 +223,10 @@ export interface CitedAnswer {
   answer: string;
   citation: Fact;
   calculation?: CitedAnswerCalculation1 | null;
+  /** Latest supported state and chronological steps, one per verbatim quote. A proposal alone does not establish user approval. */
+  decision?: CitedAnswerDecision;
+  /** Requested fields without unambiguous direct evidence in a partial event answer. */
+  unresolvedFields?: Array<"due" | "inspection" | "penalty" | "amount">;
   citations?: Array<CitedAnswerCitationsItem>;
   evidence?: CitedAnswerEvidence;
 }
@@ -234,6 +245,8 @@ export interface SearchInput {
   run?: string;
   asOf?: string;
   filters?: Filters;
+  /** Restrict to these topics for one claim. All must be visible, current and agree across at least two recorded origins. */
+  evidenceTopics?: Array<string>;
   /** When the question was asked; used to resolve relative dates. asOf explicitly sets the lookup cutoff. */
   referenceTime?: string;
   query: string;
@@ -361,6 +374,59 @@ export interface GetResult {
   fact: Fact | null;
 }
 
+export interface KnowledgeInputMatch1 {
+  /** One stable topic per observation of the same fact. */
+  topics: Array<string>;
+}
+
+export interface KnowledgeInputMatch2 {
+  /** An exact shared label for one claim. Up to 32 active topics. */
+  entity: string;
+}
+
+export interface KnowledgeInput {
+  agent?: string;
+  run?: string;
+  asOf?: string;
+  match: KnowledgeInputMatch1 | KnowledgeInputMatch2;
+  /** Maximum earlier versions per topic. */
+  historyLimit?: number;
+}
+
+export interface KnowledgeResultEvidenceItem {
+  topic: string;
+  content: string;
+  source: string | null;
+  effectiveAt: string;
+  validUntil: string | null;
+  expiresAt: string;
+}
+
+export interface KnowledgeResult {
+  asOf: string;
+  status: "corroborated" | "single_source" | "conflict" | "ambiguous" | "incomplete" | "unavailable";
+  value: string | null;
+  origins: number;
+  evidence: Array<KnowledgeResultEvidenceItem>;
+  history: Array<KnowledgeResultEvidenceItem>;
+  truncated: boolean;
+}
+
+export interface RetireInput {
+  agent?: string;
+  run?: string;
+  consent: true;
+  topic: string;
+  /** The exact active version to end at server time. Earlier versions stay in history. */
+  effectiveAt: string;
+}
+
+export interface RetireResult {
+  topic: string;
+  effectiveAt: string;
+  validUntil: string;
+}
+
 export interface HistoryInput {
   agent?: string;
   run?: string;
@@ -395,7 +461,8 @@ export interface ConfigureInput {
   instructions?: string;
   categories?: Array<string>;
   decay?: boolean;
-  dream?: boolean;
+  /** Amem Weave. Periodically group related memories. */
+  weave?: boolean;
 }
 
 export interface ConfigureResult {
@@ -411,7 +478,7 @@ export interface NamespaceSettings {
   instructions: string;
   categories: Array<string>;
   decay: boolean;
-  dream: boolean;
+  weave: boolean;
 }
 
 export interface SettingsResult {
@@ -700,6 +767,8 @@ export interface ActionInput {
   "traverse": TraverseInput;
   "provenance": ProvenanceInput;
   "get": GetInput;
+  "knowledge": KnowledgeInput;
+  "retire": RetireInput;
   "history": HistoryInput;
   "list": ListInput;
   "configure": ConfigureInput;
@@ -728,6 +797,8 @@ export interface ActionResult {
   "traverse": TraverseResult;
   "provenance": ProvenanceResult;
   "get": GetResult;
+  "knowledge": KnowledgeResult;
+  "retire": RetireResult;
   "history": HistoryResult;
   "list": ListResult;
   "configure": ConfigureResult;
@@ -774,6 +845,8 @@ export declare class AmemClient {
   traverse(input: TraverseInput, options?: RunOptions): Promise<TraverseResult>;
   provenance(input: ProvenanceInput, options?: RunOptions): Promise<ProvenanceResult>;
   get(input: GetInput, options?: RunOptions): Promise<GetResult>;
+  knowledge(input: KnowledgeInput, options?: RunOptions): Promise<KnowledgeResult>;
+  retire(input: RetireInput, options?: RunOptions): Promise<RetireResult>;
   history(input: HistoryInput, options?: RunOptions): Promise<HistoryResult>;
   list(input?: ListInput, options?: RunOptions): Promise<ListResult>;
   configure(input: ConfigureInput, options?: RunOptions): Promise<ConfigureResult>;

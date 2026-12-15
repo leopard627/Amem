@@ -49,7 +49,7 @@ Use review with up to 32 pairs of sentence and topic. It checks stored records, 
 | Trace a decision across documents | Attach a versioned document ID as `source` and shared project identifiers as `entities` on `document` or `extract`. The HTTP `provenance` action looks up all retained versions by file or shared entity. Filter by effective time or explicitly mentioned dates. |
 | Recall a time or profile | `get`, `list` and `profile` take an optional `asOf`. `history` uses `before` for revision pagination. Explicit ISO timestamps are exact. Historical cues in Korean and English cover common date forms. |
 | Answer and summarize | `answer` returns a verbatim answer and its source. An empty lookup returns null before generation. `summary` returns a filtered generated summary, source topics and a truncation flag. `consolidate` saves a derived fact with lineage. |
-| Improve future recall | `feedback` applies a rating from −2 through 1 to a specific revision. `configure` sets extraction instructions, categories and decay by namespace. Enable `dream` to periodically summarize related facts. Editing or forgetting a source invalidates dependent summaries. |
+| Improve future recall | `feedback` applies a rating from −2 through 1 to a specific revision. `configure` sets extraction instructions, categories and decay by namespace. With consent, set `weave: true` to group related turns and preserve their sources. Editing or forgetting a source invalidates dependent summaries. |
 | Export | `export` projects fields (for example `{"columns":{"note":"content","warehouse":"metadata.site"}}`). Continue with the returned `asOf`, `snapshot` and `next` as `after`. A changed snapshot returns 409. `structured_export` generates a filtered object and validates the response against a supplied JSON Schema. Supported shapes include nested objects, arrays, scalar types, enums, bounded strings, alternatives and local references to definitions. |
 | Background processing | `enqueue` accepts an `operation` of type `extract`, `document`, `export` or `structured_export`. Fetch its receipt with `{"action":"job","id":"…"}`. `cancel` deletes queued input and results. Each subject can hold eight jobs, for up to one hour each. An intervening memory change can mark a job stale. Resubmit against the latest data. |
 | Erase | `forget` erases named topics, all their versions, dependent summaries and outstanding subject jobs. `withdraw()` erases all business memory for the subject across its namespaces. HTTP DELETE on `/memory` also erases preferences. |
@@ -105,7 +105,7 @@ Organization management credentials can GET, PATCH or DELETE `/memory/projects/{
 
 A `model` configuration contains `provider` (openai, anthropic, openrouter or azure), `model`, `secret` and, for Azure, `azureResource`. A `webhook` configuration contains the approved HTTPS callback URL and a signing secret of at least 32 characters. The service encrypts credentials submitted by an authorized administrator. GET returns configuration metadata. PATCH with `null` clears the corresponding customer configuration.
 
-To select that project's text model for a synchronous extraction, rerank, summary, answer or generated export, set `x-alprouter-amem-model: project`. The Python and Node clients accept `project_model=True` and `{projectModel:true}` respectively. This sends the relevant input and candidate records to the chosen provider, which charges the associated account. Background jobs and Dream use the service's configured model.
+To select that project's text model for a synchronous extraction, rerank, summary, answer or generated export, set `x-alprouter-amem-model: project`. The Python and Node clients accept `project_model=True` and `{projectModel:true}` respectively. This sends the relevant input and candidate records to the chosen provider, which charges the associated account. Model-based background jobs use the service's configured model. Amem Weave groups quoted conversation turns without calling a generative model.
 
 GET `/memory/events` with a project key returns seven days of content-free activity. Use the returned `next` as `before`. Webhooks deliver mutation notifications containing an event ID, type, project ID and timestamp. Verify the lowercase hex HMAC-SHA256 of `x-amem-timestamp + "." + raw_request_body` with the project's signing secret in constant time, enforce a short clock tolerance and deduplicate on the event ID. The server retries failed deliveries with the same ID, up to ten attempts. Outstanding events expire after seven days.
 
@@ -152,3 +152,33 @@ if result.get("calculation"):
 ~~~
 
 Supported operations include `sum`, absolute `difference`, `compare` (−1, 0 or 1 in citation order), `net` (one order and one cancellation with the same ID), `elapsed_days` (absolute calendar-day difference) and `count` (distinct cited IDs). These operations cover the cited evidence only.
+
+## Amem Weave and Codex handoff
+
+Amem Weave is an opt-in feature for custom and trial plans. Send `weave` in `configure` alongside the settings you want to retain. A configure request replaces the namespace policy. Read the toggle from `settings.weave`. Older configuration requests are accepted on upgraded servers. Decay now breaks relevance ties and preserves explicitly ordered decisions.
+
+Codex handoff is separately opt-in. With the existing capture consent, root, user and key configured, set `AMEM_WEAVE_RESUME=1` for the hook and your shell. From the authorized workspace, save a short reviewed note without secrets or personal data.
+
+~~~sh
+amem-capture codex checkpoint <<'JSON'
+{"work":"Export tests","decision":"Keep CSV headers stable","next":"Check the UTF-8 fixture"}
+JSON
+~~~
+
+On the first prompt in another session, the hook verifies the current note through the agent read policy. It checks the note against a private local receipt bound to this workspace, key and subject. Only the reviewed fields are eligible. Raw chat is never automatically injected. A deleted, changed, inaccessible or more than seven-day-old note is skipped. Unset the flag to stop restoring notes.
+
+Use the same subject and namespace to read, update and check the policy. This example uses the default namespace after the user has consented.
+
+~~~python
+settings = memory.settings()["settings"]
+memory.configure({**settings, "consent": True, "weave": True})
+print(memory.settings()["settings"]["weave"])
+~~~
+
+~~~js
+const { settings } = await memory.settings();
+await memory.configure({ ...settings, consent: true, weave: true });
+console.log((await memory.settings()).settings.weave);
+~~~
+
+[Read the full guide](https://alprouter.com/en/docs/amem-facts#weave). The 0.4.7 clients also include `knowledge` for comparing sources, `retire` for ending a revision and `evidenceTopics` for checking a specific set of records.

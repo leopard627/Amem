@@ -88,7 +88,21 @@ A save receipt requires a server response. A timeout stays unconfirmed. Search c
 
 [Connect an editor and enable the preview](docs/ACTIVITY.md) · [한국어 설정](docs/ACTIVITY.ko.md)
 
+## Amem Weave
+
+A team proposes PL-17, changes the date and later withdraws the proposal. [Amem Weave](https://alprouter.com/en/docs/amem-facts#weave) keeps those turns in order with their sources, separate from PL-170. It skips ambiguous turns. On custom plans and trials, enable it with consent for each namespace. It is off by default.
+
+[Codex handoff](docs/INTEGRATIONS.md#amem-weave-and-codex-handoff) is a separate opt-in. Save a short note you review yourself. A new session can check the note and load it once in the same workspace.
+
 ## Use the API
+
+Use the published 0.4.7 client for your language. Install the source checkout instead if you want the activity preview.
+
+~~~sh
+python -m pip install alprouter-amem==0.4.7
+# or
+npm install @alprouter/amem@0.4.7
+~~~
 
 Enable Amem for your organization and create a [project key](https://alprouter.com/keys/new?purpose=amem). Keep `ALPROUTER_API_KEY` in your server environment. Set `AMEM_SUBJECT_ID` to a stable identifier from the authenticated session. Verify project and subject access before each call. These examples send requests to the hosted service and count toward usage.
 
@@ -145,6 +159,6 @@ console.log(fact?.source);
 - Capture is off by default. Opt in only for workspaces where saving messages is allowed. Review [data flow and permissions](docs/ACTIVITY.md#data-flow) first.
 - The preview keeps the stdio MCP write permission separate from capture consent. Read [the migration note](docs/ACTIVITY.md#data-flow) if you used a previous ZIP.
 - Python 3.10+ and Node.js 18+ are supported by the respective clients. Use recent versions for development. See [contributing](CONTRIBUTING.md) for offline tests.
-- This working tree builds on the 0.4.4 client bundle. Activity indicators are a source preview. Installing an earlier package will not add them.
+- This repository contains the 0.4.7 SDK and a separate activity preview. The published packages omit the activity display.
 
 The client code is distributed under [Apache License 2.0](LICENSE). The Amem and AlpRouter names and logos identify their respective products.

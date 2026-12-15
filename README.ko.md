@@ -88,7 +88,21 @@ Amem · AlpRouter · 답변 저장 미확인
 
 [Codex와 Claude Code에서 표시 켜기](docs/ACTIVITY.ko.md)
 
+## Amem Weave(위브)
+
+PL-17을 제안한 뒤 일정을 변경하고 나중에 철회했다면 [Amem Weave](https://alprouter.com/docs/amem-facts#weave)가 그 발화를 순서대로 묶고 원문 출처를 남깁니다. PL-170은 따로 다루고, 안건이 모호하면 건너뜁니다. 맞춤 플랜과 PoC에서 사용자 동의를 받고 기억 공간별로 켤 수 있습니다. 기본값은 꺼짐입니다.
+
+[Codex 인수인계](https://alprouter.com/docs/amem-agent-plugins#codex)는 별도 옵션입니다. 직접 검토한 작업·결정·다음 할 일을 저장하면 같은 작업 폴더의 새 세션에서 메모를 확인한 뒤 한 번만 불러옵니다.
+
 ## 내 서비스에 연결하기
+
+사용하는 언어에 맞춰 0.4.7 패키지 하나를 설치하세요. 활동 표시 미리보기가 필요하면 이 저장소에서 직접 설치하세요.
+
+~~~sh
+python -m pip install alprouter-amem==0.4.7
+# 또는
+npm install @alprouter/amem@0.4.7
+~~~
 
 조직에서 Amem을 활성화하고 [프로젝트 키](https://alprouter.com/keys/new?purpose=amem)를 만드세요. `ALPROUTER_API_KEY`는 서버 환경에 두고 `AMEM_SUBJECT_ID`에는 인증한 사용자에게 발급한 고정 식별자를 사용하세요. 앱은 요청마다 해당 사용자의 프로젝트와 기억 접근 권한을 확인해야 합니다. 아래 예제는 실제 서비스에 요청을 보내며 사용량에 반영됩니다.
 
@@ -137,6 +151,6 @@ console.log(fact?.source);
 - [빌드와 테스트 로그 줄이기](docs/INTEGRATIONS.md#reduce-tool-output-before-it-reaches-the-model)
 - [편집기 및 음성 서비스 연동](docs/INTEGRATIONS.md)
 
-자동 저장의 기본값은 꺼짐입니다. 기존 ZIP 사용자라면 [전송 범위와 권한 변경](docs/ACTIVITY.ko.md#데이터와-권한)을 먼저 확인하세요. 이 코드는 0.4.4 연동 파일을 바탕으로 만든 개발 버전이며 활동 표시 기능은 미리보기입니다. 기존 패키지에는 자동으로 추가되지 않습니다.
+자동 저장의 기본값은 꺼짐입니다. 기존 ZIP 사용자라면 [전송 범위와 권한 변경](docs/ACTIVITY.ko.md#데이터와-권한)을 먼저 확인하세요. 이 저장소는 0.4.7 SDK와 활동 표시 미리보기를 함께 제공합니다. 패키지로 설치하면 활동 표시는 포함되지 않습니다.
 
 클라이언트는 Python 3.10 이상 또는 Node.js 18 이상을 지원합니다. 개발에는 최신 버전을 권장합니다. [기여 안내](CONTRIBUTING.md)와 [Apache 2.0 라이선스](LICENSE)를 확인하세요.

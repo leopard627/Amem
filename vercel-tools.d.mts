@@ -2,7 +2,7 @@ import type { Tool } from "ai";
 import type { AddResult, AmemClient, ForgetResult, GetInput, GetResult, SearchInput, SearchResult } from "./client.mjs";
 
 interface ReadTools {
-  search_memory: Tool<Pick<SearchInput, "query" | "asOf" | "limit">, SearchResult>;
+  search_memory: Tool<Pick<SearchInput, "query" | "asOf" | "limit" | "evidenceTopics">, SearchResult>;
   read_memory: Tool<Pick<GetInput, "topic" | "asOf">, GetResult>;
 }
 interface WriteTools {

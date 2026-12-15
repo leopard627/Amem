@@ -1,6 +1,6 @@
 {
   "name": "@alprouter/amem",
-  "version": "0.4.5-preview.1",
+  "version": "0.4.7",
   "type": "module",
   "description": "Server-side client and AI SDK tools for AlpRouter Amem",
   "exports": {

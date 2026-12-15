@@ -1,4 +1,4 @@
-const reads = new Set(["get", "history", "provenance", "list", "profile", "settings", "traverse", "job"]);
+const reads = new Set(["get", "knowledge", "history", "provenance", "list", "profile", "settings", "traverse", "job"]);
 
 export class AmemError extends Error {
   constructor(status, code, message) {
@@ -82,6 +82,8 @@ export class AmemClient {
   traverse(input, options) { return this.run({ ...input, action: "traverse" }, options); }
   get(input, options) { return this.run({ ...input, action: "get" }, options); }
   provenance(input, options) { return this.run({ ...input, action: "provenance" }, options); }
+  knowledge(input, options) { return this.run({ ...input, action: "knowledge" }, options); }
+  retire(input, options) { return this.run({ ...input, action: "retire" }, options); }
   history(input, options) { return this.run({ ...input, action: "history" }, options); }
   list(input = {}, options) { return this.run({ ...input, action: "list" }, options); }
   configure(input, options) { return this.run({ ...input, action: "configure" }, options); }
